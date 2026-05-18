@@ -1,0 +1,33 @@
+{
+  "fetched_at": "2026-05-18T13:30:00-04:00",
+  "source": "claude-websearch (Yahoo Finance + others)",
+  "notes": "Prices pulled via WebSearch since sandbox proxy blocks direct Yahoo. IVs are estimates based on recent action and known events (NVDA earnings May 20).",
+  "tickers": [
+    {"user_ticker":"AAPL","yahoo_symbol":"AAPL","price":300.23,"iv":0.22,"sector":"Mega-Cap Tech","note":"All-time-high zone"},
+    {"user_ticker":"AMZN","yahoo_symbol":"AMZN","price":264.14,"iv":0.27,"sector":"Mega-Cap Tech","note":"Near 52w high; AWS reaccel"},
+    {"user_ticker":"CCL","yahoo_symbol":"CCL","price":25.80,"iv":0.40,"sector":"Consumer Disc.","note":"Cruise; consolidating"},
+    {"user_ticker":"CRWV","yahoo_symbol":"CRWV","price":107.30,"iv":0.65,"sector":"AI Infra","note":"Down 6% today; high vol IPO"},
+    {"user_ticker":"DAL","yahoo_symbol":"DAL","price":70.23,"iv":0.30,"sector":"Airlines","note":"Berkshire reload; -1.84% day"},
+    {"user_ticker":"FISV","yahoo_symbol":"FI","price":54.00,"iv":0.45,"sector":"Fintech/Pmts","note":"Renamed FI; deep drawdown YTD"},
+    {"user_ticker":"GOOG","yahoo_symbol":"GOOG","price":395.21,"iv":0.25,"sector":"Mega-Cap Tech","note":"AI/Cloud momentum"},
+    {"user_ticker":"GTLB","yahoo_symbol":"GTLB","price":23.66,"iv":0.55,"sector":"Software","note":"Near 52w low; earnings Jun 8"},
+    {"user_ticker":"HOOD","yahoo_symbol":"HOOD","price":75.76,"iv":0.50,"sector":"Fintech","note":"-4.88% today; crypto-correlated"},
+    {"user_ticker":"INTC","yahoo_symbol":"INTC","price":108.77,"iv":0.40,"sector":"Semis","note":"Huge YTD rally; Tiger Global"},
+    {"user_ticker":"LUNR","yahoo_symbol":"LUNR","price":36.64,"iv":0.85,"sector":"Space","note":"+174% YoY; very high vol"},
+    {"user_ticker":"META","yahoo_symbol":"META","price":614.23,"iv":0.26,"sector":"Mega-Cap Tech","note":"Layoff news; mild down day"},
+    {"user_ticker":"MSFT","yahoo_symbol":"MSFT","price":421.92,"iv":0.22,"sector":"Mega-Cap Tech","note":"+3.05% day; Strong Buy"},
+    {"user_ticker":"NKE","yahoo_symbol":"NKE","price":41.41,"iv":0.45,"sector":"Consumer Disc.","note":"52w low; -34% YTD; ex-div Jun 1"},
+    {"user_ticker":"NTRA","yahoo_symbol":"NTRA","price":186.36,"iv":0.45,"sector":"Biotech/Dx","note":"-5.36% day; diagnostics"},
+    {"user_ticker":"NVDA","yahoo_symbol":"NVDA","price":225.32,"iv":0.75,"sector":"Semis/AI","note":"EARNINGS WED MAY 20 - IV jacked"},
+    {"user_ticker":"ORCL","yahoo_symbol":"ORCL","price":192.95,"iv":0.32,"sector":"Software","note":"-1.36%; Wedbush PT $275"},
+    {"user_ticker":"PANW","yahoo_symbol":"PANW","price":246.99,"iv":0.40,"sector":"Cybersecurity","note":"+47% MTD; at 52w high"},
+    {"user_ticker":"PLTR","yahoo_symbol":"PLTR","price":133.99,"iv":0.55,"sector":"Software/AI","note":"AIP guide raised"},
+    {"user_ticker":"SMCI","yahoo_symbol":"SMCI","price":29.61,"iv":0.60,"sector":"AI Hardware","note":"-4.6% day; neutral rating"},
+    {"user_ticker":"SNOW","yahoo_symbol":"SNOW","price":157.47,"iv":0.42,"sector":"Data Cloud","note":"+4.45% day; strong buy"},
+    {"user_ticker":"TEAM","yahoo_symbol":"TEAM","price":87.46,"iv":0.55,"sector":"Software","note":"+8% bounce; down sharply YTD"},
+    {"user_ticker":"TSLA","yahoo_symbol":"TSLA","price":413.71,"iv":0.55,"sector":"EV/AI","note":"-4.75% day"},
+    {"user_ticker":"TSMC","yahoo_symbol":"TSM","price":404.35,"iv":0.30,"sector":"Semis","note":"Huge YoY rally; AI beneficiary"},
+    {"user_ticker":"UA","yahoo_symbol":"UAA","price":5.12,"iv":0.50,"sector":"Consumer Disc.","note":"Micro-cap; thin options"},
+    {"user_ticker":"UBER","yahoo_symbol":"UBER","price":75.09,"iv":0.35,"sector":"Mobility","note":"+0.54%; Rivian AV partnership"}
+  ]
+}

@@ -1,0 +1,715 @@
+{
+  "as_of": "2026-05-18",
+  "expiry": "2026-05-22",
+  "dte_days": 4.5,
+  "fetched_at": "2026-05-18T13:30:00-04:00",
+  "source": "claude-websearch (Yahoo Finance + others)",
+  "risk_free": 0.04,
+  "target_delta": 0.25,
+  "target_roc": 0.01,
+  "roc_tolerance": 0.002,
+  "universe": [
+    {
+      "ticker": "AAPL",
+      "spot": 300.23,
+      "iv": 0.22,
+      "sector": "Mega-Cap Tech",
+      "notes": "All-time-high zone",
+      "cc": {
+        "strike": 305.0,
+        "premium": 1.1963634986408636,
+        "delta": 0.26997546356811447,
+        "capital": 30023.0,
+        "roc": 0.003984823297608046,
+        "breakeven": 299.0336365013592,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 295.0,
+        "premium": 0.970530685576108,
+        "delta": -0.22608251583940708,
+        "capital": 29500.0,
+        "roc": 0.003289934527376637,
+        "breakeven": 294.02946931442386,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "AMZN",
+      "spot": 264.14,
+      "iv": 0.27,
+      "sector": "Mega-Cap Tech",
+      "notes": "Near 52w high; AWS reaccel",
+      "cc": {
+        "strike": 270.0,
+        "premium": 1.1138849787958094,
+        "delta": 0.24181215568369718,
+        "capital": 26414.0,
+        "roc": 0.0042170249821905405,
+        "breakeven": 263.0261150212042,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 260.0,
+        "premium": 1.4509263341275158,
+        "delta": -0.2882896585739372,
+        "capital": 26000.0,
+        "roc": 0.005580485900490446,
+        "breakeven": 258.54907366587247,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "CCL",
+      "spot": 25.8,
+      "iv": 0.4,
+      "sector": "Consumer Disc.",
+      "notes": "Cruise; consolidating",
+      "cc": {
+        "strike": 27.0,
+        "premium": 0.09532320259702409,
+        "delta": 0.1610151552698919,
+        "capital": 2580.0,
+        "roc": 0.003694697775078453,
+        "breakeven": 25.704676797402975,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 25.0,
+        "premium": 0.1556334254190963,
+        "delta": -0.22888725130483156,
+        "capital": 2500.0,
+        "roc": 0.0062253370167638525,
+        "breakeven": 24.844366574580903,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "CRWV",
+      "spot": 107.3,
+      "iv": 0.65,
+      "sector": "AI Infra",
+      "notes": "Down 6% today; high vol IPO",
+      "cc": {
+        "strike": 112.5,
+        "premium": 1.2335799903758193,
+        "delta": 0.270006515447002,
+        "capital": 10730.0,
+        "roc": 0.011496551634443797,
+        "breakeven": 106.06642000962418,
+        "fit": false,
+        "in_band": true
+      },
+      "csp": {
+        "strike": 102.5,
+        "premium": 1.193048305019495,
+        "delta": -0.24919194374086961,
+        "capital": 10250.0,
+        "roc": 0.011639495658726781,
+        "breakeven": 101.30695169498051,
+        "fit": false,
+        "in_band": true
+      }
+    },
+    {
+      "ticker": "DAL",
+      "spot": 70.23,
+      "iv": 0.3,
+      "sector": "Airlines",
+      "notes": "Berkshire reload; -1.84% day",
+      "cc": {
+        "strike": 72.0,
+        "premium": 0.32013542556010677,
+        "delta": 0.23706714377636479,
+        "capital": 7023.0,
+        "roc": 0.004558385669373583,
+        "breakeven": 69.9098645744399,
+        "fit": true,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 69.0,
+        "premium": 0.42698057943123047,
+        "delta": -0.2870936729224465,
+        "capital": 6900.0,
+        "roc": 0.006188124339583051,
+        "breakeven": 68.57301942056877,
+        "fit": true,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "FISV",
+      "spot": 54.0,
+      "iv": 0.45,
+      "sector": "Fintech/Pmts",
+      "notes": "Renamed FI; deep drawdown YTD",
+      "cc": {
+        "strike": 56.0,
+        "premium": 0.3806058189287693,
+        "delta": 0.2441551096888971,
+        "capital": 5400.0,
+        "roc": 0.0070482559060883205,
+        "breakeven": 53.61939418107123,
+        "fit": true,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 52.0,
+        "premium": 0.3381222710016143,
+        "delta": -0.21471228217380878,
+        "capital": 5200.0,
+        "roc": 0.0065023513654156595,
+        "breakeven": 51.661877728998384,
+        "fit": true,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "GOOG",
+      "spot": 395.21,
+      "iv": 0.25,
+      "sector": "Mega-Cap Tech",
+      "notes": "AI/Cloud momentum",
+      "cc": {
+        "strike": 405.0,
+        "premium": 1.1910417107010574,
+        "delta": 0.19769819927415733,
+        "capital": 39521.0,
+        "roc": 0.003013693253462861,
+        "breakeven": 394.0189582892989,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 390.0,
+        "premium": 2.168989382573912,
+        "delta": -0.3051267598749976,
+        "capital": 39000.0,
+        "roc": 0.0055615112373690045,
+        "breakeven": 387.8310106174261,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "GTLB",
+      "spot": 23.66,
+      "iv": 0.55,
+      "sector": "Software",
+      "notes": "Near 52w low; earnings Jun 8",
+      "cc": {
+        "strike": 24.5,
+        "premium": 0.26304786645501643,
+        "delta": 0.2971331139482836,
+        "capital": 2366.0,
+        "roc": 0.011117830365807964,
+        "breakeven": 23.396952133544985,
+        "fit": false,
+        "in_band": true
+      },
+      "csp": {
+        "strike": 22.5,
+        "premium": 0.16016149524873402,
+        "delta": -0.19440350079587287,
+        "capital": 2250.0,
+        "roc": 0.007118288677721512,
+        "breakeven": 22.339838504751267,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "HOOD",
+      "spot": 75.76,
+      "iv": 0.5,
+      "sector": "Fintech",
+      "notes": "-4.88% today; crypto-correlated",
+      "cc": {
+        "strike": 79.0,
+        "premium": 0.5675605090992342,
+        "delta": 0.23648084016232251,
+        "capital": 7576.000000000001,
+        "roc": 0.007491558990222203,
+        "breakeven": 75.19243949090077,
+        "fit": true,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 73.0,
+        "premium": 0.6125910835401385,
+        "delta": -0.24037472305339147,
+        "capital": 7300.0,
+        "roc": 0.008391658678632034,
+        "breakeven": 72.38740891645986,
+        "fit": true,
+        "in_band": true
+      }
+    },
+    {
+      "ticker": "INTC",
+      "spot": 108.77,
+      "iv": 0.4,
+      "sector": "Semis",
+      "notes": "Huge YTD rally; Tiger Global",
+      "cc": {
+        "strike": 112.5,
+        "premium": 0.6463357511288486,
+        "delta": 0.23396321248698415,
+        "capital": 10877.0,
+        "roc": 0.005942224428876056,
+        "breakeven": 108.12366424887115,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 105.0,
+        "premium": 0.5649860098527455,
+        "delta": -0.2039635684118447,
+        "capital": 10500.0,
+        "roc": 0.005380819141454719,
+        "breakeven": 104.43501399014725,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "LUNR",
+      "spot": 36.64,
+      "iv": 0.85,
+      "sector": "Space",
+      "notes": "+174% YoY; very high vol",
+      "cc": {
+        "strike": 39.0,
+        "premium": 0.5482068780203058,
+        "delta": 0.27127299878451705,
+        "capital": 3664.0,
+        "roc": 0.014961978111907909,
+        "breakeven": 36.09179312197969,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 35.0,
+        "premium": 0.678007370251672,
+        "delta": -0.2954235020859771,
+        "capital": 3500.0,
+        "roc": 0.01937163915004777,
+        "breakeven": 34.32199262974833,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "META",
+      "spot": 614.23,
+      "iv": 0.26,
+      "sector": "Mega-Cap Tech",
+      "notes": "Layoff news; mild down day",
+      "cc": {
+        "strike": 630.0,
+        "premium": 1.9354650558152997,
+        "delta": 0.19860973740833698,
+        "capital": 61423.0,
+        "roc": 0.003151042859865685,
+        "breakeven": 612.2945349441848,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 600.0,
+        "premium": 2.000479459363433,
+        "delta": -0.1994882126491282,
+        "capital": 60000.0,
+        "roc": 0.003334132432272388,
+        "breakeven": 597.9995205406366,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "spot": 421.92,
+      "iv": 0.22,
+      "sector": "Mega-Cap Tech",
+      "notes": "+3.05% day; Strong Buy",
+      "cc": {
+        "strike": 430.0,
+        "premium": 1.3494152451275738,
+        "delta": 0.22839151321628948,
+        "capital": 42192.0,
+        "roc": 0.003198272765281508,
+        "breakeven": 420.57058475487247,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 415.0,
+        "premium": 1.4670438163314827,
+        "delta": -0.23904193149335695,
+        "capital": 41500.0,
+        "roc": 0.0035350453405577895,
+        "breakeven": 413.5329561836685,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "NKE",
+      "spot": 41.41,
+      "iv": 0.45,
+      "sector": "Consumer Disc.",
+      "notes": "52w low; -34% YTD; ex-div Jun 1",
+      "cc": {
+        "strike": 43.0,
+        "premium": 0.2792186630042206,
+        "delta": 0.23600318825490108,
+        "capital": 4141.0,
+        "roc": 0.00674278345820383,
+        "breakeven": 41.130781336995774,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 40.0,
+        "premium": 0.28885704463306894,
+        "delta": -0.23324969450062327,
+        "capital": 4000.0,
+        "roc": 0.007221426115826724,
+        "breakeven": 39.71114295536693,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "NTRA",
+      "spot": 186.36,
+      "iv": 0.45,
+      "sector": "Biotech/Dx",
+      "notes": "-5.36% day; diagnostics",
+      "cc": {
+        "strike": 192.5,
+        "premium": 1.4970768714575584,
+        "delta": 0.2696376657568732,
+        "capital": 18636.0,
+        "roc": 0.008033252154204543,
+        "breakeven": 184.86292312854246,
+        "fit": false,
+        "in_band": true
+      },
+      "csp": {
+        "strike": 180.0,
+        "premium": 1.2963616515626342,
+        "delta": -0.23275698003420398,
+        "capital": 18000.0,
+        "roc": 0.007202009175347968,
+        "breakeven": 178.70363834843738,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "spot": 225.32,
+      "iv": 0.75,
+      "sector": "Semis/AI",
+      "notes": "EARNINGS WED MAY 20 - IV jacked",
+      "cc": {
+        "strike": 240.0,
+        "premium": 2.529419800688231,
+        "delta": 0.23873828024340582,
+        "capital": 22532.0,
+        "roc": 0.011225900056312051,
+        "breakeven": 222.79058019931176,
+        "fit": false,
+        "in_band": true
+      },
+      "csp": {
+        "strike": 215.0,
+        "premium": 3.2485686860667826,
+        "delta": -0.27074917835256607,
+        "capital": 21500.0,
+        "roc": 0.015109621795659455,
+        "breakeven": 211.7514313139332,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "ORCL",
+      "spot": 192.95,
+      "iv": 0.32,
+      "sector": "Software",
+      "notes": "-1.36%; Wedbush PT $275",
+      "cc": {
+        "strike": 197.5,
+        "premium": 1.0915261342056652,
+        "delta": 0.26620616001755715,
+        "capital": 19295.0,
+        "roc": 0.00565704137966139,
+        "breakeven": 191.85847386579434,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 187.5,
+        "premium": 0.7834905589947709,
+        "delta": -0.20100361165997116,
+        "capital": 18750.0,
+        "roc": 0.004178616314638778,
+        "breakeven": 186.71650944100523,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "PANW",
+      "spot": 246.99,
+      "iv": 0.4,
+      "sector": "Cybersecurity",
+      "notes": "+47% MTD; at 52w high",
+      "cc": {
+        "strike": 255.0,
+        "premium": 1.5718563896147302,
+        "delta": 0.24658204625986135,
+        "capital": 24699.0,
+        "roc": 0.006364048704865502,
+        "breakeven": 245.41814361038527,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 240.0,
+        "premium": 1.6586732245569493,
+        "delta": -0.2483458782557466,
+        "capital": 24000.0,
+        "roc": 0.0069111384356539554,
+        "breakeven": 238.34132677544306,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "PLTR",
+      "spot": 133.99,
+      "iv": 0.55,
+      "sector": "Software/AI",
+      "notes": "AIP guide raised",
+      "cc": {
+        "strike": 140.0,
+        "premium": 1.1735432286052898,
+        "delta": 0.24829218908353845,
+        "capital": 13399.0,
+        "roc": 0.008758438902942681,
+        "breakeven": 132.8164567713947,
+        "fit": false,
+        "in_band": true
+      },
+      "csp": {
+        "strike": 130.0,
+        "premium": 1.5857614804080882,
+        "delta": -0.2967975383825573,
+        "capital": 13000.0,
+        "roc": 0.01219816523390837,
+        "breakeven": 128.41423851959192,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "SMCI",
+      "spot": 29.61,
+      "iv": 0.6,
+      "sector": "AI Hardware",
+      "notes": "-4.6% day; neutral rating",
+      "cc": {
+        "strike": 31.0,
+        "premium": 0.2975202098666596,
+        "delta": 0.2585296947474106,
+        "capital": 2961.0,
+        "roc": 0.010047963859056387,
+        "breakeven": 29.312479790133338,
+        "fit": false,
+        "in_band": true
+      },
+      "csp": {
+        "strike": 28.0,
+        "premium": 0.2121275681447159,
+        "delta": -0.18945612205520224,
+        "capital": 2800.0,
+        "roc": 0.007575984576596996,
+        "breakeven": 27.787872431855284,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "SNOW",
+      "spot": 157.47,
+      "iv": 0.42,
+      "sector": "Data Cloud",
+      "notes": "+4.45% day; strong buy",
+      "cc": {
+        "strike": 162.5,
+        "premium": 1.132553056230151,
+        "delta": 0.26097278654089895,
+        "capital": 15747.0,
+        "roc": 0.007192182995047634,
+        "breakeven": 156.33744694376986,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 152.5,
+        "premium": 1.0351708850646872,
+        "delta": -0.23527469075684682,
+        "capital": 15250.0,
+        "roc": 0.006788005803702867,
+        "breakeven": 151.4648291149353,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "TEAM",
+      "spot": 87.46,
+      "iv": 0.55,
+      "sector": "Software",
+      "notes": "+8% bounce; down sharply YTD",
+      "cc": {
+        "strike": 91.0,
+        "premium": 0.8578559927955034,
+        "delta": 0.27056305122877394,
+        "capital": 8746.0,
+        "roc": 0.009808552398759472,
+        "breakeven": 86.60214400720449,
+        "fit": true,
+        "in_band": true
+      },
+      "csp": {
+        "strike": 84.0,
+        "premium": 0.7874869828852482,
+        "delta": -0.24209581526966106,
+        "capital": 8400.0,
+        "roc": 0.009374845034348192,
+        "breakeven": 83.21251301711476,
+        "fit": true,
+        "in_band": true
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "spot": 413.71,
+      "iv": 0.55,
+      "sector": "EV/AI",
+      "notes": "-4.75% day",
+      "cc": {
+        "strike": 430.0,
+        "premium": 4.17322806092109,
+        "delta": 0.27632747886468734,
+        "capital": 41371.0,
+        "roc": 0.010087327018735564,
+        "breakeven": 409.5367719390789,
+        "fit": false,
+        "in_band": true
+      },
+      "csp": {
+        "strike": 400.0,
+        "premium": 4.467882366029883,
+        "delta": -0.2774431696307953,
+        "capital": 40000.0,
+        "roc": 0.011169705915074707,
+        "breakeven": 395.53211763397013,
+        "fit": false,
+        "in_band": true
+      }
+    },
+    {
+      "ticker": "TSMC",
+      "spot": 404.35,
+      "iv": 0.3,
+      "sector": "Semis",
+      "notes": "Huge YoY rally; AI beneficiary",
+      "cc": {
+        "strike": 415.0,
+        "premium": 1.741318457003203,
+        "delta": 0.2269270182656224,
+        "capital": 40435.0,
+        "roc": 0.0043064633535382785,
+        "breakeven": 402.6086815429968,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 395.0,
+        "premium": 1.8468786429968134,
+        "delta": -0.23153734224360534,
+        "capital": 39500.0,
+        "roc": 0.004675642134169148,
+        "breakeven": 393.1531213570032,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "UA",
+      "spot": 5.12,
+      "iv": 0.5,
+      "sector": "Consumer Disc.",
+      "notes": "Micro-cap; thin options",
+      "cc": {
+        "strike": 5.5,
+        "premium": 0.013966086665869293,
+        "delta": 0.10511599491437629,
+        "capital": 512.0,
+        "roc": 0.0027277513019275963,
+        "breakeven": 5.106033913334131,
+        "fit": false,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 5.0,
+        "premium": 0.06127869731914615,
+        "delta": -0.3213841579728196,
+        "capital": 500.0,
+        "roc": 0.01225573946382923,
+        "breakeven": 4.938721302680854,
+        "fit": false,
+        "in_band": false
+      }
+    },
+    {
+      "ticker": "UBER",
+      "spot": 75.09,
+      "iv": 0.35,
+      "sector": "Mobility",
+      "notes": "+0.54%; Rivian AV partnership",
+      "cc": {
+        "strike": 77.0,
+        "premium": 0.4715570593498626,
+        "delta": 0.2695369104350085,
+        "capital": 7509.0,
+        "roc": 0.006279891588092457,
+        "breakeven": 74.61844294065014,
+        "fit": true,
+        "in_band": false
+      },
+      "csp": {
+        "strike": 73.0,
+        "premium": 0.3844587129694048,
+        "delta": -0.22408179340343126,
+        "capital": 7300.0,
+        "roc": 0.005266557711909655,
+        "breakeven": 72.6155412870306,
+        "fit": true,
+        "in_band": false
+      }
+    }
+  ]
+}

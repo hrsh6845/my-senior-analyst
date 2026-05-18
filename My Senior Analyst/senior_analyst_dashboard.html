@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Senior Analyst Desk - Weekly Options & Q3 Calendar</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0; padding: 0;
+    background: #f7f7f4; color: #1a1a1a;
+    line-height: 1.5;
+  }
+  .container { max-width: 1240px; margin: 0 auto; padding: 24px 28px 60px; }
+
+  /* Header */
+  header { border-bottom: 2px solid #1a1a1a; padding-bottom: 16px; margin-bottom: 28px; }
+  header h1 { margin: 0 0 4px 0; font-size: 28px; letter-spacing: -0.01em; }
+  header .sub { color: #555; font-size: 14px; }
+  header .meta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 13px; }
+  header .meta span { background: #fff; border: 1px solid #d8d8d3; padding: 5px 10px; border-radius: 4px; }
+  header .meta b { color: #b04a00; }
+
+  /* Section */
+  section { background: #fff; border: 1px solid #e0e0db; border-radius: 6px; margin-bottom: 24px; padding: 22px 24px; }
+  section h2 { margin: 0 0 4px 0; font-size: 20px; letter-spacing: -0.01em; }
+  section h2 .sec-num { display:inline-block; background:#1a1a1a; color:#fff; font-size:13px; font-weight:600; padding:2px 8px; border-radius:3px; margin-right:8px; vertical-align:middle; }
+  section .sec-blurb { color: #555; font-size: 14px; margin-bottom: 18px; }
+  section h3 { margin: 22px 0 10px; font-size: 16px; color:#222; border-left: 3px solid #b04a00; padding-left: 8px; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; background: #f1f1ec; color: #333; font-weight: 600; padding: 8px 10px; border-bottom: 1px solid #d8d8d3; white-space: nowrap; }
+  td { padding: 8px 10px; border-bottom: 1px solid #ececea; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:hover td { background: #fafaf6; }
+  tr.primary td { background: #f3f8ee; }
+  tr.primary:hover td { background: #e9f2df; }
+  tr.in-band td:first-child::before { content: "* "; color:#b04a00; font-weight:700; }
+  .ticker { font-weight: 700; font-family: ui-monospace, "SF Mono", Menlo, monospace; color: #1a1a1a; }
+  .pill { display:inline-block; padding:1px 7px; border-radius:10px; font-size:11px; font-weight:600; }
+  .pill.good { background: #dff0d7; color: #2f6a1d; }
+  .pill.warn { background: #fbe7c8; color: #8a4d00; }
+  .pill.bad { background: #f4d6d6; color: #8a2424; }
+  .pill.neutral { background: #e6e6e0; color: #333; }
+
+  /* Legend */
+  .legend { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; color:#555; margin-bottom:10px; }
+  .legend span::before { content: "■"; margin-right:4px; }
+  .legend .l-primary::before { color: #6ea84b; }
+  .legend .l-target::before { color: #b04a00; }
+
+  /* Calendar */
+  .cal-months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .cal-month { background: #fafaf6; border: 1px solid #e6e6e0; border-radius: 6px; padding: 12px; }
+  .cal-month h4 { margin: 0 0 10px; font-size: 14px; font-weight:700; letter-spacing: 0.02em; text-transform: uppercase; color:#444;}
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; font-size: 11px; }
+  .cal-grid .dow { font-weight: 600; color: #888; text-align: center; padding: 2px 0; }
+  .cal-day { min-height: 56px; background: #fff; border:1px solid #ececea; border-radius: 3px; padding: 3px 4px; position:relative; }
+  .cal-day.other { background: #f7f7f4; opacity: 0.4; }
+  .cal-day .d { font-weight:700; font-size:11px; color:#777; }
+  .cal-day.weekend .d { color:#bbb; }
+  .cal-day .ev { display:block; font-size: 10px; line-height: 1.2; margin-top: 1px; padding: 1px 3px; border-radius: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ev.earn { background: #fde2c4; color:#7a4200; }
+  .ev.conf { background: #d1e7f0; color:#1d4d66; }
+  .ev.macro { background: #e3d7ef; color:#4b2d6e; }
+  .ev.prod { background: #d7efe0; color:#1d6e3a; }
+  .ev.reg { background: #f0d4d4; color:#7a1d1d; }
+  .cal-legend { display:flex; flex-wrap:wrap; gap:10px; font-size:11px; margin: 8px 0 14px; }
+  .cal-legend .key { padding: 2px 8px; border-radius: 3px; }
+
+  /* Analysis section */
+  .analysis p { margin: 0 0 12px; font-size: 14px; }
+  .analysis h4 { margin: 18px 0 8px; font-size: 14px; color:#1a1a1a; letter-spacing: 0.02em; text-transform: uppercase; }
+  .analysis .callout {
+    background: #fffaf0; border-left: 3px solid #b04a00; padding: 10px 14px; margin: 14px 0; font-size: 13px; color:#444;
+  }
+  .analysis .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .analysis ul { margin: 0 0 10px 18px; padding: 0; font-size: 14px; }
+  .analysis li { margin-bottom: 4px; }
+  .quote { font-style: italic; color: #555; border-left: 2px solid #aaa; padding-left: 10px; }
+
+  /* Tabs/filter for big table */
+  .table-controls { display:flex; gap:10px; align-items:center; margin-bottom: 10px; flex-wrap: wrap; }
+  .table-controls input[type=text] { padding: 5px 9px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; width: 200px; }
+  .btn-toggle { background:#fff; border:1px solid #ccc; color:#333; padding:5px 10px; border-radius: 4px; font-size:12px; cursor:pointer; }
+  .btn-toggle.active { background:#1a1a1a; color:#fff; border-color:#1a1a1a; }
+
+  /* Disclaimer */
+  .disclaim { color:#666; font-size: 11px; margin-top: 24px; border-top: 1px solid #e6e6e0; padding-top: 12px; line-height: 1.5; }
+
+  /* Trade card row */
+  .trade-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 6px 0 16px; }
+  .trade-card { background: #f8fbf3; border: 1px solid #cfe1be; border-radius: 6px; padding: 12px 14px; }
+  .trade-card .tc-head { display:flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;}
+  .trade-card .tc-ticker { font-size: 18px; font-weight: 700; font-family: ui-monospace, "SF Mono", monospace; }
+  .trade-card .tc-strat { font-size: 11px; color:#666; text-transform: uppercase; letter-spacing: 0.05em; }
+  .trade-card .tc-roc { font-size: 22px; font-weight: 800; color: #2f6a1d; }
+  .trade-card .tc-detail { font-size: 12px; color: #444; margin-top: 4px; }
+  .trade-card .tc-detail b { color:#222; }
+
+  @media (max-width: 900px) {
+    .cal-months { grid-template-columns: 1fr; }
+    .trade-cards { grid-template-columns: 1fr; }
+    .analysis .grid2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Senior Analyst Desk &mdash; Weekly Options & Q3 Calendar</h1>
+    <div class="sub">Covered call / cash-secured put plays + forward catalyst map for the user&apos;s 26-ticker watchlist.</div>
+    <div class="meta">
+      <span><b>Prices fetched:</b> Mon, May 18, 2026 ~1:30pm ET</span>
+      <span><b>Source:</b> Yahoo Finance via WebSearch</span>
+      <span><b>Weekly expiry:</b> Fri, May 22, 2026 (4 DTE)</span>
+      <span><b>Risk-free:</b> 4.00%</span>
+      <span><b>Target delta:</b> 0.20 &ndash; 0.30</span>
+      <span><b>Target ROC:</b> 1.0% &plusmn; 0.2% / week</span>
+      <span><b>Capital band:</b> $5K &ndash; $10K / position</span>
+    </div>
+    <div style="background:#fff3e0;border-left:4px solid #d97706;padding:10px 14px;margin-top:14px;font-size:13px;border-radius:3px">
+      <b style="color:#92400e">EVENT THIS WEEK &mdash;</b> <b>NVDA reports earnings Wed May 20 AMC.</b> Weekly NVDA IV is ~75% (vs ~38% baseline). The entire AI-semi complex (NVDA/SMCI/INTC/TSMC) will reprice on the print. Plan your wheel cycle to roll <i>before</i> Wednesday close, or accept gap risk through the print.
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1 - WEEKLY OPTION PLAYS                                       -->
+  <!-- ===================================================================== -->
+  <section id="sec1">
+    <h2><span class="sec-num">01</span> This week&apos;s plays &mdash; Covered Calls & Cash-Secured Puts</h2>
+    <div class="sec-blurb">
+      Strikes selected at delta ~0.25 (probability of expiring in-the-money ~25%, i.e. ~75% PoP).
+      Premiums computed via Black-Scholes using model IV estimates for May 2026.
+      Rows marked <span class="pill good">PRIMARY</span> fit your $5K-$10K capital band <i>and</i> sit closest to the 1% ROC target.
+    </div>
+
+    <h3>Top trade cards (best fits this week)</h3>
+    <div class="trade-cards" id="trade-cards"></div>
+
+    <div class="legend">
+      <span class="l-primary">Green row = fits $5K-$10K capital band</span>
+      <span class="l-target">* = within 1% ROC target band (&plusmn;0.2%)</span>
+    </div>
+
+    <h3>Covered Call ladder &mdash; sell 1 OTM call vs 100 shares owned</h3>
+    <div class="table-controls">
+      <input type="text" id="cc-filter" placeholder="Filter ticker..." oninput="filterTable('cc')"/>
+      <button class="btn-toggle active" onclick="toggleFit('cc', this)" id="cc-fit-btn">Show only $5K-$10K fit</button>
+      <button class="btn-toggle" onclick="toggleAll('cc', this)" id="cc-all-btn">Show all 26</button>
+    </div>
+    <table id="cc-table">
+      <thead><tr>
+        <th>Ticker</th><th>Sector</th><th class="num">Spot</th><th class="num">IV</th>
+        <th class="num">Strike</th><th class="num">Premium</th><th class="num">Delta</th>
+        <th class="num">Capital (100sh)</th><th class="num">ROC (wk)</th><th class="num">Breakeven</th>
+        <th class="num">Annualized*</th><th>Notes</th>
+      </tr></thead>
+      <tbody id="cc-body"></tbody>
+    </table>
+
+    <h3>Cash-Secured Put ladder &mdash; sell 1 OTM put, cash collateral = strike &times; 100</h3>
+    <div class="table-controls">
+      <input type="text" id="csp-filter" placeholder="Filter ticker..." oninput="filterTable('csp')"/>
+      <button class="btn-toggle active" onclick="toggleFit('csp', this)" id="csp-fit-btn">Show only $5K-$10K fit</button>
+      <button class="btn-toggle" onclick="toggleAll('csp', this)" id="csp-all-btn">Show all 26</button>
+    </div>
+    <table id="csp-table">
+      <thead><tr>
+        <th>Ticker</th><th>Sector</th><th class="num">Spot</th><th class="num">IV</th>
+        <th class="num">Strike</th><th class="num">Premium</th><th class="num">Delta</th>
+        <th class="num">Cash Collat.</th><th class="num">ROC (wk)</th><th class="num">Breakeven</th>
+        <th class="num">Annualized*</th><th>Notes</th>
+      </tr></thead>
+      <tbody id="csp-body"></tbody>
+    </table>
+    <div style="font-size:11px;color:#777;margin-top:6px">*Annualized = (1+ROC)<sup>52</sup> &minus; 1, assumes naive weekly roll &mdash; not a guarantee.</div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2 - Q3 2026 EVENTS CALENDAR                                   -->
+  <!-- ===================================================================== -->
+  <section id="sec2">
+    <h2><span class="sec-num">02</span> Q3 2026 Catalyst Calendar (Jun &mdash; Aug)</h2>
+    <div class="sec-blurb">
+      Forward-looking grid of high-impact dates for each ticker. Earnings dates are estimated from prior-year cycles
+      &mdash; reconcile with company IR before sizing into expiry. Macro/political/regulatory events shown for portfolio-level vol.
+    </div>
+    <div class="cal-legend">
+      <span class="key ev earn">Earnings</span>
+      <span class="key ev conf">Conference / Event</span>
+      <span class="key ev macro">Macro / Fed / CPI / Jobs</span>
+      <span class="key ev prod">Product / Launch / Ex-Div</span>
+      <span class="key ev reg">Regulatory / Political</span>
+    </div>
+    <div class="cal-months" id="cal-months"></div>
+
+    <h3 style="margin-top:24px">Per-ticker catalyst summary (Q3 2026)</h3>
+    <table id="catalyst-table">
+      <thead><tr>
+        <th>Ticker</th><th>Earnings (est.)</th><th>Key Conferences / Events</th><th>Other Catalysts</th>
+      </tr></thead>
+      <tbody id="catalyst-body"></tbody>
+    </table>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3 - SENIOR ANALYST WRITEUP                                    -->
+  <!-- ===================================================================== -->
+  <section id="sec3" class="analysis">
+    <h2><span class="sec-num">03</span> Senior Analyst &amp; Quant Memo</h2>
+    <div class="sec-blurb">As prepared for an investment committee briefing &mdash; macro frame, trade rationale, risk vectors, sizing.</div>
+
+    <h4>1. Macro frame &mdash; what the tape is pricing on Mon May 18, 2026</h4>
+    <p>
+      The week opens with a bifurcated tape. Mega-cap tech is at or near 52-week highs (<b>AAPL $300, GOOG $395, MSFT $422, META $614</b>), the AI-semi complex has re-rated higher (<b>NVDA $225, INTC $109 after a huge YTD rally, TSMC $404</b>), but several consumer-discretionary and software names are at 52-week lows (<b>NKE $41 down 34% YTD, GTLB $24, TEAM $87 down sharply, FI $54</b>). VIX is in the mid-teens and weekly premium on the mega-caps is light &mdash; but <b>this week is dominated by NVDA earnings Wednesday May 20</b>, which pushes NVDA weekly IV to ~75% and bleeds vol into the semis and the broader index. Sell premium on names whose IV is already paid for by event risk, not on names where you are betting on calm continuing.
+    </p>
+
+    <h4>2. Where the 1% / week target actually clears (live prices)</h4>
+    <p>
+      Inside the user&apos;s $5K-$10K capital band and at conservative delta 0.20-0.30, two names clear the 1.0% &plusmn; 0.2% target band on Black-Scholes pricing, and three more sit just below it as honorable mentions:
+    </p>
+    <ul>
+      <li><b>TEAM (Atlassian) &mdash; TOP PICK</b>. CC at $91 yields <b>0.98%</b>, CSP at $84 yields <b>0.94%</b>. Capital fits cleanly ($8,746 / $8,400). IV ~55% reflects the YTD drawdown to $87; you&apos;re being paid for vol that has already happened. Earnings is over three months out (Aug 28), so no event tail this week.</li>
+      <li><b>HOOD (Robinhood)</b>. CC at $79 yields 0.75%, CSP at $73 yields <b>0.84%</b> (in band on the put). Today&apos;s -4.88% move means the IV is elevated &mdash; sell into the fear. Earnings is Aug 6, no this-week event risk.</li>
+      <li><b>FI (Fiserv)</b> &mdash; CC $56 / CSP $52 at 0.70% / 0.65%. Lower ROC but interesting setup: stock is broken (deep YTD drawdown) and analyst PTs imply 2x upside. <b>Use CSP only</b> &mdash; you want to be assigned at $52 if the recovery starts.</li>
+      <li><b>UBER</b> &mdash; CC $77 / CSP $73 at 0.63% / 0.53%. Below target but liquid, low-IV, and the Q2 print isn&apos;t until Aug 4. Use as portfolio ballast, not the main play.</li>
+      <li><b>DAL</b> &mdash; CC $72 / CSP $69 at 0.46% / 0.62%. Same role as UBER &mdash; ballast in a low-IV liquid name.</li>
+    </ul>
+
+    <div class="callout">
+      <b>The NVDA earnings trade &mdash; not in the $5-10K band, but worth flagging.</b> NVDA CSP $215 prices at <b>1.51% ROC ($21,500 capital)</b>, NVDA CC $240 at 1.12%. This is real money but it is <i>not</i> low-risk: NVDA on earnings night routinely moves &plusmn;6-8%. The 0.27 delta makes the math look conservative, but post-earnings implied move is the dominant variable, not delta. <b>If you take this trade, size it as a directional view, not as wheel income.</b>
+    </div>
+
+    <h4>3. Notable misses &mdash; names that look attractive but don&apos;t fit the box</h4>
+    <ul>
+      <li><b>NKE</b> at $41 &mdash; CC at $43 yields 0.67%, CSP at $40 yields 0.72%. <b>Capital is $4,141 (CC) / $4,000 (CSP) &mdash; just below the $5K floor.</b> Solution: <b>two contracts</b> brings you to $8,282 / $8,000, blended ROC unchanged at 0.67-0.72%. Honorable mention, fundamentals are improving off the trough.</li>
+      <li><b>GTLB</b> at $24 &mdash; CC $24.50 at <b>1.11% ROC</b> (in band!), but capital is only $2,366. Two-contract size = $4,732 still below floor; three contracts = $7,098 fits. Watch: GTLB earnings <b>Jun 8</b>, so don&apos;t roll the May 29 cycle without re-evaluating.</li>
+      <li><b>CRWV</b> at $107 &mdash; CC $112.50 at <b>1.15% ROC</b>, capital $10,730 (just $730 over the cap). One contract is the right size; the 65% IV is for a reason (this stock can move 8-10% on no news).</li>
+      <li><b>SMCI</b> at $30 &mdash; CC $31 at exactly <b>1.00% ROC</b>, capital $2,961 per contract. Two-contract = $5,922 fits. Governance overhang has eased but is not gone.</li>
+      <li><b>Mega-cap pass:</b> AAPL, AMZN, GOOG, MSFT, META, ORCL, PANW, TSMC &mdash; capital $20K-$60K, ROC 0.30-0.42%. Wait for the late-July earnings cluster when IV doubles.</li>
+      <li><b>LUNR / UA pass:</b> LUNR ROC math is 1.5-1.9% but wide spreads + binary news flow make this unsuitable for &quot;low-risk wheel.&quot; UA is too thinly optioned.</li>
+    </ul>
+
+    <h4>4. Recommended sizing &mdash; portfolio book this week</h4>
+    <p>
+      For a $30K-$35K weekly allocation, our recommended book given live prices:
+    </p>
+    <div class="grid2">
+      <ul>
+        <li><b>Anchor (50%):</b> <b>TEAM CSP $84</b> (1 contract, $8,400 collateral, 0.94% weekly ROC = $78.70 premium). Largest single position, no event risk this week, strongest fit to mandate.</li>
+        <li><b>Core (35%):</b> <b>HOOD CSP $73</b> (1 contract, $7,300 collateral, 0.84% ROC = $61.30). Sell into today&apos;s -4.88% move; IV is paid.</li>
+        <li><b>Ballast (15%):</b> <b>FI CSP $52</b> (1 contract, $5,200, 0.65% ROC = $33.80). Diversifies into payments/fintech-infra; willingly assigned at $52 if PT-implied upside thesis plays out.</li>
+        <li>Total cap deployed: <b>$20,900</b>. Weekly premium collected: <b>~$173.80</b>. Blended ROC: <b>0.83%</b>. Annualized run-rate (52x naive): <b>~53%</b>.</li>
+      </ul>
+      <ul>
+        <li><b>Optional add for $30K+ accounts:</b> Layer in a NKE CSP $40 <i>two-contract</i> position ($8,000, 0.72% ROC) for consumer-discretionary diversification. Brings total to $28,900 / blended 0.81%.</li>
+        <li><b>Aggressive add (event trade):</b> NVDA CSP $215 1 contract ($21,500) at 1.51% ROC. <b>Only if you have a view on the earnings print.</b> Pure income wheel mentality does not apply on earnings week.</li>
+        <li><b>This week&apos;s pass list:</b> All eight mega-caps (capital out of band + ROC below band), all four AI-momentum names (CRWV/PLTR/SNOW/SMCI) for size reasons, plus LUNR/UA for liquidity.</li>
+      </ul>
+    </div>
+
+    <h4>5. Q3 catalyst overlay &mdash; how to play the next 14 weeks</h4>
+    <p>
+      The calendar in Section 02 shows Q3 is back-loaded with mega-cap earnings (week of July 22-30: AAPL, AMZN, META, MSFT, GOOG, TSLA, INTC). For the wheel strategy:
+    </p>
+    <ul>
+      <li><b>This Wednesday (May 20): NVDA earnings.</b> Decide before market close Tuesday whether to participate. If yes: sell delta-0.20 strangle, take 50% profit on Thursday open; if no: stay flat NVDA / SMCI / TSMC into the print.</li>
+      <li><b>June 8-12: WWDC + GTLB earnings.</b> AAPL IV typically compresses into WWDC (good for sell-side); GTLB earnings is the risk to any active GTLB position &mdash; close before Jun 8.</li>
+      <li><b>June 11: ORCL Q4 earnings + FOMC decision (same day).</b> A landmine. Reduce gross short-vol exposure that Tuesday/Wednesday.</li>
+      <li><b>Late July mega-cap cluster:</b> AAPL, AMZN, META, MSFT, GOOG, TSLA, INTC all in 9-day window. Weekly IVs will be 2-3x current. <b>This is when the 1% target becomes easy</b> on the names that are currently &quot;pass.&quot; Stage orders.</li>
+      <li><b>Aug 18-22: PANW earnings + Black Hat USA.</b> Cyber premium spikes; PANW delta-0.20 CSP the week prior has historically been one of Q3&apos;s most-reliable wheel trades.</li>
+      <li><b>Aug 26: NVDA Q2 FY27 print &mdash; single biggest index-moving event of Q3.</b> Same advice as this Wednesday but with bigger dollars at stake.</li>
+    </ul>
+
+    <h4>6. Risk register (what would break this book)</h4>
+    <ul>
+      <li><b>NVDA earnings Wednesday May 20 (TOP RISK):</b> A miss or weak guide could take NVDA down 10%+, dragging the entire AI complex (SMCI, INTC, TSMC, AMD) and indirectly hitting CRWV/PLTR. <i>Our recommended book has zero direct semi exposure</i> precisely to insulate from this.</li>
+      <li><b>FOMC minutes (Wed May 21, 2pm ET):</b> A hawkish read in the May meeting minutes would re-price the curve and hit growth multiples &mdash; HOOD and TEAM are the most sensitive in our book.</li>
+      <li><b>Memorial Day week ahead (May 25-29):</b> Reduced liquidity, wider spreads. <b>Roll all Friday May 22 expiries before Friday close</b>, not over the long weekend.</li>
+      <li><b>Geopolitical:</b> A Taiwan-related escalation hits TSMC/NVDA/AAPL supply chains simultaneously &mdash; we have no direct exposure but a correlated index drawdown would impair our names through beta.</li>
+      <li><b>Single-name binary:</b> FI is the closest thing to a binary in our book &mdash; a further negative print or guide-down could take it to $40. We accept that and would buy more on assignment.</li>
+    </ul>
+
+    <h4>7. House view &amp; recommendation</h4>
+    <p class="quote">
+      &quot;<b>This is a TEAM-and-HOOD-led wheel book this week.</b> Two cash-secured puts: TEAM $84 ($8,400) and HOOD $73 ($7,300), supplemented by FI $52 ($5,200) for fintech diversification. Total cap ~$20.9K, weekly premium ~$174, blended ROC ~0.83%, annualized run-rate ~53%. We are leaving the mega-caps alone &mdash; their IV doesn&apos;t pay 1% &mdash; and we are leaving the AI complex alone until after the NVDA print. The strategy works because we are paid to be assigned on stocks at trough valuations that we are structurally happy to own.&quot;
+    </p>
+    <p>
+      <b>Triggers to re-evaluate:</b> (1) NVDA print Wed AMC &mdash; if -8% or worse, expect contagion; close all CSPs and re-strike Thursday. (2) FOMC minutes Wed 2pm &mdash; if hawkish shift, trim TEAM (highest-multiple name). (3) Any short-put position breaching 2x-premium loss intraweek &mdash; roll out and down.
+    </p>
+  </section>
+
+  <div class="disclaim">
+    <b>Data sourcing:</b> Spot prices pulled via WebSearch against Yahoo Finance (and corroborating sources) on Mon May 18, 2026 ~1:30pm ET. Implied volatilities are reasoned estimates based on recent realized vol and known catalysts (notably NVDA earnings May 20) since the sandbox cannot reach Yahoo&apos;s option-chain JSON endpoint directly. Option premiums are computed via Black-Scholes from those inputs.
+    <br><br>
+    <b>Disclaimer:</b> Option premiums and "ROC" figures are model outputs, not live broker quotes. Reconcile every position against your broker&apos;s live option chain before placing orders. Earnings dates are estimated from prior-year cycles and must be confirmed against company IR. Options trading carries substantial risk including assignment, gap risk, and total loss of capital deployed. Past performance and modeled returns are not a guarantee of future results. Not a recommendation, solicitation, or advice.
+  </div>
+
+</div>
+
+<script>
+// ===================== DATA =====================
+// Generated by compute_options.py - mirrored inline so the artifact is self-contained.
+const DATA = {
+  as_of: "2026-05-18", expiry: "2026-05-22", dte_days: 4.5,
+  fetched_at: "2026-05-18T13:30:00-04:00",
+  source: "claude-websearch (Yahoo Finance + others)",
+  rows: [
+    {ticker:"AAPL",spot:300.23,iv:0.220,sector:"Mega-Cap Tech",notes:"All-time-high zone",
+      cc:{K:305.00,prem:1.196,d:0.270,cap:30023,roc:0.0040,be:299.03},
+      csp:{K:295.00,prem:0.971,d:-0.226,cap:29500,roc:0.0033,be:294.03}},
+    {ticker:"AMZN",spot:264.14,iv:0.270,sector:"Mega-Cap Tech",notes:"Near 52w high; AWS reaccel",
+      cc:{K:270.00,prem:1.114,d:0.242,cap:26414,roc:0.0042,be:263.03},
+      csp:{K:260.00,prem:1.451,d:-0.288,cap:26000,roc:0.0056,be:258.55}},
+    {ticker:"CCL",spot:25.80,iv:0.400,sector:"Consumer Disc.",notes:"Cruise; consolidating",
+      cc:{K:27.00,prem:0.095,d:0.161,cap:2580,roc:0.0037,be:25.70},
+      csp:{K:25.00,prem:0.156,d:-0.229,cap:2500,roc:0.0062,be:24.84}},
+    {ticker:"CRWV",spot:107.30,iv:0.650,sector:"AI Infra",notes:"Down 6% today; high vol IPO",
+      cc:{K:112.50,prem:1.234,d:0.270,cap:10730,roc:0.0115,be:106.07},
+      csp:{K:102.50,prem:1.193,d:-0.249,cap:10250,roc:0.0116,be:101.31}},
+    {ticker:"DAL",spot:70.23,iv:0.300,sector:"Airlines",notes:"Berkshire reload; -1.84% day",
+      cc:{K:72.00,prem:0.320,d:0.237,cap:7023,roc:0.0046,be:69.91},
+      csp:{K:69.00,prem:0.427,d:-0.287,cap:6900,roc:0.0062,be:68.57}},
+    {ticker:"FISV",spot:54.00,iv:0.450,sector:"Fintech/Pmts",notes:"Renamed FI; deep drawdown YTD",
+      cc:{K:56.00,prem:0.381,d:0.244,cap:5400,roc:0.0070,be:53.62},
+      csp:{K:52.00,prem:0.338,d:-0.215,cap:5200,roc:0.0065,be:51.66}},
+    {ticker:"GOOG",spot:395.21,iv:0.250,sector:"Mega-Cap Tech",notes:"AI/Cloud momentum",
+      cc:{K:405.00,prem:1.191,d:0.198,cap:39521,roc:0.0030,be:394.02},
+      csp:{K:390.00,prem:2.169,d:-0.305,cap:39000,roc:0.0056,be:387.83}},
+    {ticker:"GTLB",spot:23.66,iv:0.550,sector:"Software",notes:"Near 52w low; earnings Jun 8",
+      cc:{K:24.50,prem:0.263,d:0.297,cap:2366,roc:0.0111,be:23.40},
+      csp:{K:22.50,prem:0.160,d:-0.194,cap:2250,roc:0.0071,be:22.34}},
+    {ticker:"HOOD",spot:75.76,iv:0.500,sector:"Fintech",notes:"-4.88% today; crypto-correlated",
+      cc:{K:79.00,prem:0.568,d:0.236,cap:7576,roc:0.0075,be:75.19},
+      csp:{K:73.00,prem:0.613,d:-0.240,cap:7300,roc:0.0084,be:72.39}},
+    {ticker:"INTC",spot:108.77,iv:0.400,sector:"Semis",notes:"Huge YTD rally; Tiger Global",
+      cc:{K:112.50,prem:0.646,d:0.234,cap:10877,roc:0.0059,be:108.12},
+      csp:{K:105.00,prem:0.565,d:-0.204,cap:10500,roc:0.0054,be:104.44}},
+    {ticker:"LUNR",spot:36.64,iv:0.850,sector:"Space",notes:"+174% YoY; very high vol",
+      cc:{K:39.00,prem:0.548,d:0.271,cap:3664,roc:0.0150,be:36.09},
+      csp:{K:35.00,prem:0.678,d:-0.295,cap:3500,roc:0.0194,be:34.32}},
+    {ticker:"META",spot:614.23,iv:0.260,sector:"Mega-Cap Tech",notes:"Layoff news; mild down day",
+      cc:{K:630.00,prem:1.935,d:0.199,cap:61423,roc:0.0032,be:612.29},
+      csp:{K:600.00,prem:2.000,d:-0.199,cap:60000,roc:0.0033,be:598.00}},
+    {ticker:"MSFT",spot:421.92,iv:0.220,sector:"Mega-Cap Tech",notes:"+3.05% day; Strong Buy",
+      cc:{K:430.00,prem:1.349,d:0.228,cap:42192,roc:0.0032,be:420.57},
+      csp:{K:415.00,prem:1.467,d:-0.239,cap:41500,roc:0.0035,be:413.53}},
+    {ticker:"NKE",spot:41.41,iv:0.450,sector:"Consumer Disc.",notes:"52w low; -34% YTD; ex-div Jun 1",
+      cc:{K:43.00,prem:0.279,d:0.236,cap:4141,roc:0.0067,be:41.13},
+      csp:{K:40.00,prem:0.289,d:-0.233,cap:4000,roc:0.0072,be:39.71}},
+    {ticker:"NTRA",spot:186.36,iv:0.450,sector:"Biotech/Dx",notes:"-5.36% day; diagnostics",
+      cc:{K:192.50,prem:1.497,d:0.270,cap:18636,roc:0.0080,be:184.86},
+      csp:{K:180.00,prem:1.296,d:-0.233,cap:18000,roc:0.0072,be:178.70}},
+    {ticker:"NVDA",spot:225.32,iv:0.750,sector:"Semis/AI",notes:"EARNINGS WED MAY 20 - IV jacked",
+      cc:{K:240.00,prem:2.529,d:0.239,cap:22532,roc:0.0112,be:222.79},
+      csp:{K:215.00,prem:3.249,d:-0.271,cap:21500,roc:0.0151,be:211.75}},
+    {ticker:"ORCL",spot:192.95,iv:0.320,sector:"Software",notes:"-1.36%; Wedbush PT $275",
+      cc:{K:197.50,prem:1.092,d:0.266,cap:19295,roc:0.0057,be:191.86},
+      csp:{K:187.50,prem:0.783,d:-0.201,cap:18750,roc:0.0042,be:186.72}},
+    {ticker:"PANW",spot:246.99,iv:0.400,sector:"Cybersecurity",notes:"+47% MTD; at 52w high",
+      cc:{K:255.00,prem:1.572,d:0.247,cap:24699,roc:0.0064,be:245.42},
+      csp:{K:240.00,prem:1.659,d:-0.248,cap:24000,roc:0.0069,be:238.34}},
+    {ticker:"PLTR",spot:133.99,iv:0.550,sector:"Software/AI",notes:"AIP guide raised",
+      cc:{K:140.00,prem:1.174,d:0.248,cap:13399,roc:0.0088,be:132.82},
+      csp:{K:130.00,prem:1.586,d:-0.297,cap:13000,roc:0.0122,be:128.41}},
+    {ticker:"SMCI",spot:29.61,iv:0.600,sector:"AI Hardware",notes:"-4.6% day; neutral rating",
+      cc:{K:31.00,prem:0.298,d:0.259,cap:2961,roc:0.0100,be:29.31},
+      csp:{K:28.00,prem:0.212,d:-0.189,cap:2800,roc:0.0076,be:27.79}},
+    {ticker:"SNOW",spot:157.47,iv:0.420,sector:"Data Cloud",notes:"+4.45% day; strong buy",
+      cc:{K:162.50,prem:1.133,d:0.261,cap:15747,roc:0.0072,be:156.34},
+      csp:{K:152.50,prem:1.035,d:-0.235,cap:15250,roc:0.0068,be:151.46}},
+    {ticker:"TEAM",spot:87.46,iv:0.550,sector:"Software",notes:"+8% bounce; down sharply YTD",
+      cc:{K:91.00,prem:0.858,d:0.271,cap:8746,roc:0.0098,be:86.60},
+      csp:{K:84.00,prem:0.787,d:-0.242,cap:8400,roc:0.0094,be:83.21}},
+    {ticker:"TSLA",spot:413.71,iv:0.550,sector:"EV/AI",notes:"-4.75% day",
+      cc:{K:430.00,prem:4.173,d:0.276,cap:41371,roc:0.0101,be:409.54},
+      csp:{K:400.00,prem:4.468,d:-0.277,cap:40000,roc:0.0112,be:395.53}},
+    {ticker:"TSMC",spot:404.35,iv:0.300,sector:"Semis",notes:"Huge YoY rally; AI beneficiary",
+      cc:{K:415.00,prem:1.741,d:0.227,cap:40435,roc:0.0043,be:402.61},
+      csp:{K:395.00,prem:1.847,d:-0.232,cap:39500,roc:0.0047,be:393.15}},
+    {ticker:"UA",spot:5.12,iv:0.500,sector:"Consumer Disc.",notes:"Micro-cap; thin options",
+      cc:{K:5.50,prem:0.014,d:0.105,cap:512,roc:0.0027,be:5.11},
+      csp:{K:5.00,prem:0.061,d:-0.321,cap:500,roc:0.0123,be:4.94}},
+    {ticker:"UBER",spot:75.09,iv:0.350,sector:"Mobility",notes:"+0.54%; Rivian AV partnership",
+      cc:{K:77.00,prem:0.472,d:0.270,cap:7509,roc:0.0063,be:74.62},
+      csp:{K:73.00,prem:0.384,d:-0.224,cap:7300,roc:0.0053,be:72.62}},
+  ],
+};
+
+// ===================== Q3 2026 CATALYST CALENDAR =====================
+// Format: { "YYYY-MM-DD": [ {ticker, type, label} ] }
+// Types: earn | conf | macro | prod | reg
+const EVENTS = {
+  // ===== JUNE 2026 =====
+  "2026-06-01": [{t:"COMPUTEX",c:"conf",l:"Computex Taipei (NVDA/INTC/SMCI/TSMC)"}],
+  "2026-06-05": [{t:"MACRO",c:"macro",l:"Nonfarm Payrolls (May)"}],
+  "2026-06-08": [{t:"AAPL",c:"conf",l:"WWDC 2026 keynote (Mon)"}],
+  "2026-06-10": [{t:"MACRO",c:"macro",l:"CPI (May)"},{t:"FED",c:"macro",l:"FOMC Day 1"}],
+  "2026-06-11": [{t:"FED",c:"macro",l:"FOMC decision + SEP"},{t:"ORCL",c:"earn",l:"ORCL Q4 FY26 (AMC est.)"}],
+  "2026-06-15": [{t:"AAPL",c:"prod",l:"iOS 20 dev beta drop (est.)"}],
+  "2026-06-16": [{t:"SNOW",c:"conf",l:"Snowflake Summit 2026 (Vegas)"}],
+  "2026-06-22": [{t:"NKE",c:"earn",l:"NKE Q4 FY26 (AMC est.)"}],
+  "2026-06-25": [{t:"CCL",c:"earn",l:"CCL Q2 FY26 (BMO est.)"}],
+  "2026-06-26": [{t:"MICRON",c:"earn",l:"MU Q3 (peer read for NVDA/SMCI)"}],
+  "2026-06-30": [{t:"END Q2",c:"macro",l:"End of fiscal Q2 / window dressing"}],
+
+  // ===== JULY 2026 =====
+  "2026-07-03": [{t:"MACRO",c:"macro",l:"Nonfarm Payrolls (Jun)"}],
+  "2026-07-04": [{t:"HOLIDAY",c:"macro",l:"US markets closed (Independence Day obs.)"}],
+  "2026-07-09": [{t:"DAL",c:"earn",l:"DAL Q2 FY26 (BMO est.)"}],
+  "2026-07-13": [{t:"MACRO",c:"macro",l:"CPI (Jun)"}],
+  "2026-07-16": [{t:"TSMC",c:"earn",l:"TSMC Q2 FY26 (TW pre-mkt est.)"}],
+  "2026-07-21": [{t:"INTC",c:"earn",l:"INTC Q2 FY26 (AMC est.)"}],
+  "2026-07-22": [{t:"GOOG",c:"earn",l:"GOOG Q2 FY26 (AMC est.)"},{t:"TSLA",c:"earn",l:"TSLA Q2 FY26 (AMC est.)"}],
+  "2026-07-23": [{t:"MSFT",c:"earn",l:"MSFT Q4 FY26 (AMC est.)"}],
+  "2026-07-28": [{t:"FED",c:"macro",l:"FOMC Day 1"}],
+  "2026-07-29": [{t:"FED",c:"macro",l:"FOMC decision (no SEP)"},{t:"META",c:"earn",l:"META Q2 FY26 (AMC est.)"}],
+  "2026-07-30": [{t:"AAPL",c:"earn",l:"AAPL Q3 FY26 (AMC est.)"},{t:"AMZN",c:"earn",l:"AMZN Q2 FY26 (AMC est.)"}],
+  "2026-07-31": [{t:"MACRO",c:"macro",l:"GDP Q2 advance"}],
+
+  // ===== AUGUST 2026 =====
+  "2026-08-04": [{t:"PLTR",c:"earn",l:"PLTR Q2 FY26 (AMC est.)"},{t:"UBER",c:"earn",l:"UBER Q2 FY26 (BMO est.)"}],
+  "2026-08-06": [{t:"HOOD",c:"earn",l:"HOOD Q2 FY26 (AMC est.)"},{t:"SMCI",c:"earn",l:"SMCI Q4 FY26 (AMC est.)"}],
+  "2026-08-07": [{t:"MACRO",c:"macro",l:"Nonfarm Payrolls (Jul)"}],
+  "2026-08-08": [{t:"BLACK HAT",c:"conf",l:"Black Hat USA / DefCon (PANW catalyst)"}],
+  "2026-08-11": [{t:"CRWV",c:"earn",l:"CRWV Q2 FY26 (AMC est.)"}],
+  "2026-08-12": [{t:"MACRO",c:"macro",l:"CPI (Jul)"}],
+  "2026-08-13": [{t:"NTRA",c:"earn",l:"NTRA Q2 FY26 (AMC est.)"}],
+  "2026-08-18": [{t:"PANW",c:"earn",l:"PANW Q4 FY26 (AMC est.)"}],
+  "2026-08-21": [{t:"JACKSON HOLE",c:"macro",l:"Jackson Hole Symposium begins"}],
+  "2026-08-26": [{t:"NVDA",c:"earn",l:"NVDA Q2 FY27 (AMC est.) — major"}],
+  "2026-08-27": [{t:"SNOW",c:"earn",l:"SNOW Q2 FY27 (AMC est.)"},{t:"MACRO",c:"macro",l:"GDP Q2 second"}],
+  "2026-08-28": [{t:"TEAM",c:"earn",l:"TEAM Q4 FY26 (AMC est.)"}],
+  "2026-09-02": [{t:"GTLB",c:"earn",l:"GTLB Q2 FY27 (AMC est.) — early Sep"}],
+
+  // Regulatory / political examples through Q3 (illustrative)
+  "2026-06-18": [{t:"DOJ-GOOG",c:"reg",l:"DOJ search remedy hearing (est.)"}],
+  "2026-07-15": [{t:"FAA",c:"reg",l:"FAA airline staffing review (DAL/UAL)"}],
+  "2026-08-20": [{t:"FTC-META",c:"reg",l:"FTC ongoing AdTech inquiry update"}],
+};
+
+// Per-ticker catalyst summary
+const CATALYSTS = [
+  {tk:"AAPL", earn:"Jul 30 (AMC)",  conf:"WWDC Jun 8-12",                       other:"iOS 20 launch cycle; ex-div ~Aug 10"},
+  {tk:"AMZN", earn:"Jul 30 (AMC)",  conf:"AWS Summit NYC Jul 14 (est.)",         other:"Prime Day mid-July; AWS reaccel narrative"},
+  {tk:"CCL",  earn:"Jun 25 (BMO)",  conf:"Cruise Lines Intl. mid-Aug",           other:"Summer booking-curve reads"},
+  {tk:"CRWV", earn:"Aug 11 (AMC)",  conf:"AI Infra Summit Aug 6 (NYC)",          other:"Lock-up expiry watch; AI capex commentary"},
+  {tk:"DAL",  earn:"Jul 9 (BMO)",   conf:"Wings Air Travel Jul 22",              other:"Premium-cabin mix update; FAA review"},
+  {tk:"FISV", earn:"Jul 30 (BMO)",  conf:"Money 20/20 USA fall",                  other:"Trades as 'FI' since 2024 ticker change"},
+  {tk:"GOOG", earn:"Jul 22 (AMC)",  conf:"Cloud Next Jun 23-25",                  other:"DOJ search remedy ruling overhang (Jun 18)"},
+  {tk:"GTLB", earn:"Sep 2 (AMC)",   conf:"KubeCon EU Jun, GitLab Connect Aug",   other:"FedRAMP High milestone watch"},
+  {tk:"HOOD", earn:"Aug 6 (AMC)",   conf:"Money 20/20 Vegas (Oct)",              other:"Tokenized equity launch; crypto vol read"},
+  {tk:"INTC", earn:"Jul 21 (AMC)",  conf:"Hot Chips Aug 23-26",                  other:"18A foundry milestone updates; CHIPS draws"},
+  {tk:"LUNR", earn:"Aug 13 (AMC)",  conf:"AIAA SPACE Aug 19",                    other:"IM-3/IM-4 mission contract awards"},
+  {tk:"META", earn:"Jul 29 (AMC)",  conf:"SIGGRAPH Aug 9-13",                    other:"Reality Labs comms; FTC AdTech inquiry"},
+  {tk:"MSFT", earn:"Jul 23 (AMC)",  conf:"Inspire (Partner) Jul 14",             other:"Azure AI capacity; Copilot enterprise rev"},
+  {tk:"NKE",  earn:"Jun 22 (AMC)",  conf:"Sneakerheads / Olympic Trials cycle",   other:"China comp; Hill turnaround Q4 print is key"},
+  {tk:"NTRA", earn:"Aug 13 (AMC)",  conf:"ASCEND Diagnostics Jul",                other:"Reimbursement updates; Signatera growth"},
+  {tk:"NVDA", earn:"Aug 26 (AMC)",  conf:"SIGGRAPH Aug, Hot Chips Aug 23-26",     other:"Rubin tape-out commentary; export-license news"},
+  {tk:"ORCL", earn:"Jun 11 (AMC)",  conf:"CloudWorld fall (Sep)",                other:"OCI capacity; Stargate updates"},
+  {tk:"PANW", earn:"Aug 18 (AMC)",  conf:"Black Hat USA Aug 8-13",               other:"Platformization metrics; pricing actions"},
+  {tk:"PLTR", earn:"Aug 4 (AMC)",   conf:"AIPCon Jun (estimated)",               other:"US Army TITAN ramp; UK NHS deals"},
+  {tk:"SMCI", earn:"Aug 6 (AMC)",   conf:"OCP Global Aug, GTC fall",             other:"10-K filing status; audit committee"},
+  {tk:"SNOW", earn:"Aug 27 (AMC)",  conf:"Snowflake Summit Jun 16-19",            other:"Snowpark Container ramp; AI data narrative"},
+  {tk:"TEAM", earn:"Aug 28 (AMC)",  conf:"Team Tour Jul-Aug",                    other:"Cloud migration runway; AI agents pricing"},
+  {tk:"TSLA", earn:"Jul 22 (AMC)",  conf:"AI Day fall (est.); Robotaxi events",  other:"FSD v13 metrics; Cybercab production cadence"},
+  {tk:"TSMC", earn:"Jul 16 (pre-mkt)",conf:"Tech Symposium fall (Sep)",          other:"3nm/2nm utilization; Apple A20 ramp"},
+  {tk:"UA",   earn:"Aug 6 (BMO)",   conf:"NRF retail fall",                     other:"Liquidity tight; speculative micro-cap"},
+  {tk:"UBER", earn:"Aug 4 (BMO)",   conf:"GOST Aug (mobility)",                   other:"Waymo/Wayve AV partnership reads; FCF watch"},
+];
+
+// ===================== RENDER =====================
+function fmt(n, d=2) { return n.toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d}); }
+function pct(n, d=2) { return (n*100).toFixed(d) + "%"; }
+function $$(id){ return document.getElementById(id); }
+
+const TARGET_ROC = 0.010, ROC_TOL = 0.002;
+
+function rocClass(roc) {
+  if (Math.abs(roc - TARGET_ROC) <= ROC_TOL) return "good";
+  if (roc < TARGET_ROC - ROC_TOL) return "warn";
+  return "neutral"; // above target = high IV, not necessarily bad
+}
+
+function fitClass(cap) {
+  return (cap >= 5000 && cap <= 10000) ? "primary" : "";
+}
+
+function rowHtml(r, side) {
+  const o = r[side];
+  const cls = [fitClass(o.cap)];
+  if (Math.abs(o.roc - TARGET_ROC) <= ROC_TOL) cls.push("in-band");
+  const annual = (Math.pow(1+o.roc, 52) - 1);
+  const dlt = side==='cc' ? o.d : Math.abs(o.d);
+  return `<tr class="${cls.join(' ')}" data-fit="${o.cap>=5000 && o.cap<=10000 ? '1':'0'}" data-ticker="${r.ticker}">
+    <td><span class="ticker">${r.ticker}</span> ${cls.includes('primary') ? '<span class="pill good">PRIMARY</span>' : ''}</td>
+    <td>${r.sector}</td>
+    <td class="num">$${fmt(r.spot)}</td>
+    <td class="num">${(r.iv*100).toFixed(0)}%</td>
+    <td class="num">$${fmt(o.K)}</td>
+    <td class="num">$${fmt(o.prem,3)}</td>
+    <td class="num">${dlt.toFixed(3)}</td>
+    <td class="num">$${fmt(o.cap, 0)}</td>
+    <td class="num"><b>${pct(o.roc)}</b></td>
+    <td class="num">$${fmt(o.be)}</td>
+    <td class="num">${pct(annual,1)}</td>
+    <td>${r.notes}</td>
+  </tr>`;
+}
+
+function renderTables() {
+  const cc = DATA.rows.map(r => rowHtml(r, 'cc')).join('');
+  const csp = DATA.rows.map(r => rowHtml(r, 'csp')).join('');
+  $$('cc-body').innerHTML = cc;
+  $$('csp-body').innerHTML = csp;
+  applyFitFilter('cc', true);
+  applyFitFilter('csp', true);
+}
+
+function applyFitFilter(which, onlyFit) {
+  const rows = document.querySelectorAll(`#${which}-body tr`);
+  rows.forEach(tr => {
+    const fit = tr.getAttribute('data-fit') === '1';
+    tr.style.display = (!onlyFit || fit) ? '' : 'none';
+  });
+}
+
+function toggleFit(which, btn) {
+  applyFitFilter(which, true);
+  document.getElementById(`${which}-fit-btn`).classList.add('active');
+  document.getElementById(`${which}-all-btn`).classList.remove('active');
+}
+function toggleAll(which, btn) {
+  applyFitFilter(which, false);
+  document.getElementById(`${which}-all-btn`).classList.add('active');
+  document.getElementById(`${which}-fit-btn`).classList.remove('active');
+}
+function filterTable(which) {
+  const term = documen
